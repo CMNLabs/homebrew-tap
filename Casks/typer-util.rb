@@ -21,6 +21,8 @@ cask "typer-util" do
   app "Typer Util.app"
   binary "#{appdir}/Typer Util.app/Contents/Helpers/typerutil"
 
+  uninstall quit: "com.cmnlabs.typerutil"
+
   zap trash: [
     "~/Library/Application Support/com.cmnlabs.typerutil",
     "~/Library/Caches/com.cmnlabs.typerutil",
