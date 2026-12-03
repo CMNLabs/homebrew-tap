@@ -4,14 +4,7 @@ Homebrew casks for apps by CMNLabs.
 
 ## Install
 
-Homebrew only loads casks from taps you've trusted, so add the tap and trust it once:
-
-```sh
-brew tap cmnlabs/tap
-brew trust --tap cmnlabs/tap
-```
-
-Then install an app:
+Install an app by its full name, which adds this tap and trusts that app's cask for you:
 
 | App | Install |
 | --- | --- |
