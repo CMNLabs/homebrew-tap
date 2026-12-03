@@ -1,0 +1,33 @@
+# Lints and audits every cask on each push and pull request, so a bad edit, by hand or by an app's
+# release workflow, shows up here.
+name: Check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+    steps:
+      - uses: actions/checkout@v5
+
+      # Tap this checkout (on a branch, so the tap's clone has something to check out) and trust it:
+      # Homebrew refuses to load casks from untrusted taps.
+      - name: Tap this repo
+        run: |
+          git switch -C ci
+          brew tap cmnlabs/tap "$GITHUB_WORKSPACE"
+          brew trust --tap cmnlabs/tap
+
+      - name: Style
+        run: brew style cmnlabs/tap
+
+      - name: Audit
+        run: brew audit --strict --online --tap cmnlabs/tap
