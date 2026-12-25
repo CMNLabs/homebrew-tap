@@ -1,6 +1,6 @@
 cask "typer-util" do
-  version "3.0.1"
-  sha256 "6ecee89a2894a33a454ddb7584162c237231147692502a3b0cc1a5bdeae85302"
+  version "3.1.0"
+  sha256 "48c47af198a386d76adc4639980725a43c605dec2874144ddf479372b6b80dfa"
 
   url "https://downloads.typerutil.app/Typer-Util-#{version}.zip"
   name "Typer Util"
